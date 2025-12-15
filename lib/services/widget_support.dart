@@ -8,4 +8,12 @@ class AppWidget {
       fontWeight: FontWeight.bold,
     );
   }
+
+  static TextStyle greenTextStyle(double size) {
+    return TextStyle(
+      color: Color(0xff2c3925),
+      fontSize: size,
+      fontWeight: FontWeight.bold,
+    );
+  }
 }

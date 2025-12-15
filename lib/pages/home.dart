@@ -14,69 +14,85 @@ class _HomeScreenState extends State<HomeScreen> {
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(statusBarIconBrightness: Brightness.light),
     );
-
     return Scaffold(
-      backgroundColor: Color(0xff2c3925),
-      body: Container(
-        margin: EdgeInsets.only(top: 50.0, left: 20.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "GOOD MORNING",
-              style: TextStyle(
-                color: Color(0xfffdece7),
-                fontSize: 22.0,
-                fontWeight: FontWeight.w500,
-              ),
+      backgroundColor: const Color(0xff2c3925),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // 🔹 Text Section with Padding
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 50, 20, 15),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "GOOD MORNING",
+                  style: TextStyle(
+                    color: Color(0xfffdece7),
+                    fontSize: 22.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                const Text(
+                  "ALBERT",
+                  style: TextStyle(
+                    color: Color(0xfffdece7),
+                    fontSize: 40.0,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                Padding(
+                  padding: const EdgeInsets.only(right: 120.0),
+                  child: const Divider(
+                    color: Color(0xfffdece7),
+                    thickness: 4.0,
+                  ),
+                ),
+
+                const SizedBox(height: 5),
+
+                const Text(
+                  "Ready for a fresh look today?",
+                  style: TextStyle(
+                    color: Color(0xfffdece7),
+                    fontSize: 18.0,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                const Text(
+                  "Book your next haircut or beard trim",
+                  style: TextStyle(
+                    color: Color.fromARGB(180, 253, 236, 231),
+                    fontSize: 15.0,
+                  ),
+                ),
+
+                const Text(
+                  "with trusted professional barbers near you.",
+                  style: TextStyle(
+                    color: Color.fromARGB(180, 253, 236, 231),
+                    fontSize: 15.0,
+                  ),
+                ),
+              ],
             ),
+          ),
 
-            Text(
-              "ALBERT",
-              style: TextStyle(
-                color: Color(0xfffdece7),
-                fontSize: 40.0,
-                fontWeight: FontWeight.bold,
-              ),
+
+          // 🔹 Container WITHOUT padding
+          Expanded(
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              decoration: const BoxDecoration(color: Color(0xfffdece7)),
+              child: const Column(children: [
+                Divider(color: Color(0xff2c3925),thickness: 8.0,)
+              ]),
             ),
-
-            Padding(
-              padding: const EdgeInsets.only(right: 120.0),
-              child: Divider(color: Color(0xfffdece7), thickness: 4.0),
-            ),
-
-            const SizedBox(height: 5),
-
-            Text(
-              "Ready for a fresh look today?",
-              style: TextStyle(
-                color: Color(0xfffdece7),
-                fontSize: 18.0,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-
-
-            Text(
-              "Book your next haircut or beard trim",
-              style: TextStyle(
-                color: Color.fromARGB(180, 253, 236, 231),
-                fontSize: 15.0,
-              ),
-            ),
-
-
-            Text(
-              "with trusted professional barbers near you.",
-              style: TextStyle(
-                color: Color.fromARGB(180, 253, 236, 231),
-                fontSize: 15.0,
-              ),
-            ),
-
-            
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
