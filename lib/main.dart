@@ -1,5 +1,4 @@
 import 'package:barber_booking_app/pages/home.dart';
-import 'package:barber_booking_app/pages/onboarding.dart';
 import 'package:flutter/material.dart';
 
 void main() {
