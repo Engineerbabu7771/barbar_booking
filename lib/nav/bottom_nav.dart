@@ -1,3 +1,4 @@
+import 'package:barber_booking_app/pages/home.dart';
 import 'package:flutter/material.dart';
 
 class BottomNav extends StatefulWidget {
@@ -8,6 +9,14 @@ class BottomNav extends StatefulWidget {
 }
 
 class _BottomNavState extends State<BottomNav> {
+  int currentTabIndex = 0;
+
+  late List<Widget> pages;
+  late Widget currentPage;
+  late HomeScreen homepage;
+  late BookingScreen booking;
+  late ProfileScreen profile;
+
   @override
   Widget build(BuildContext context) {
     return Container();
