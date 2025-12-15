@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 class AppWidget {
-  static TextStyle headlineTextStyle() {
+  static TextStyle headlineTextStyle(double size) {
     return TextStyle(
       color: Colors.white,
-      fontSize: 26,
+      fontSize: size,
       fontWeight: FontWeight.bold,
     );
   }

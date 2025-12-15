@@ -1,3 +1,4 @@
+import 'package:barber_booking_app/services/widget_support.dart';
 import 'package:flutter/material.dart';
 
 class OnboardinPage extends StatefulWidget {
@@ -17,24 +18,25 @@ class _OnboardinPageState extends State<OnboardinPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // --- IMAGE
             Image.asset("assets/images/barber.png"),
 
+            // --- SPACE
             const SizedBox(height: 20),
 
-            const Padding(
+            // ---HEADLINE!
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 "Fresh Cuts, Sharp Style",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: AppWidget.headlineTextStyle(26.0),
               ),
             ),
 
+            // --- SPACE
             const SizedBox(height: 10),
 
+            // --- DESCRIPTION
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: Text(
@@ -50,6 +52,7 @@ class _OnboardinPageState extends State<OnboardinPage> {
               ),
             ),
 
+            // --- BUTTON
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: SizedBox(
