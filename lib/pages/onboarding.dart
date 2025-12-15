@@ -10,6 +10,10 @@ class OnboardinPage extends StatefulWidget {
 class _OnboardinPageState extends State<OnboardinPage> {
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Scaffold(
+      body: Container(
+        child: Column(children: [Image.asset("assets/images/barber.png")]),
+      ),
+    );
   }
 }
