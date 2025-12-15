@@ -20,6 +20,17 @@ class _BottomNavState extends State<BottomNav> {
   late ProfileScreen profile;
 
   @override
+  void initState() {
+    // Initialize your pages here
+    homepage = const HomeScreen();
+    booking = const BookingScreen();
+    profile = const ProfileScreen();
+
+    pages = [homepage, booking, profile];
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Container();
   }
