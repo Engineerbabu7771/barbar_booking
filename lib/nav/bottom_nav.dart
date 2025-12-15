@@ -1,4 +1,6 @@
+import 'package:barber_booking_app/pages/booking_screen.dart';
 import 'package:barber_booking_app/pages/home.dart';
+import 'package:barber_booking_app/pages/profile_screen.dart';
 import 'package:flutter/material.dart';
 
 class BottomNav extends StatefulWidget {
