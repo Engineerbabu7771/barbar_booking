@@ -1,3 +1,4 @@
+import 'package:barber_booking_app/common/glass_input_field.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -21,7 +22,8 @@ class _LoginScreenState extends State<LoginScreen> {
             Padding(
               padding: EdgeInsets.only(
                 top: MediaQuery.of(context).size.height / 2.5,
-                left: 20.0,
+                right: 10.0,
+                left: 10.0,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,45 +37,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
-                  // ----- EMAIL INPUT ----
-                  Container(
-                    height: 55,
-                    decoration: BoxDecoration(
-                      color: Color(0xff4c5aa5),
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Center(
-                      child: TextField(
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          prefixIcon: Icon(Icons.email),
-                          hint: Text("Email"),
-                        ),
-                      ),
-                    ),
-                  ),
-
                   SizedBox(height: 30.0),
 
-                  // ---- PASSWORD INPUT -----
-                  Container(
-                    height: 55,
+                  // ----- EMAIL INPUT ----
+                  GlassInputField(icon: Icons.email, hint: "Email"),
 
-                    decoration: BoxDecoration(
-                      color: Color(0xff4c5aa5),
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Center(
-                      child: TextField(
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          prefixIcon: Icon(Icons.password),
-                          hint: Text("Password"),
-                        ),
-                      ),
-                    ),
+                  SizedBox(height: 20),
+
+                  // ---- PASSWORD INPUT -----
+                  GlassInputField(
+                    icon: Icons.lock,
+                    hint: "Password",
+                    obscureText: true,
                   ),
+
+                  SizedBox(height: 20),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
