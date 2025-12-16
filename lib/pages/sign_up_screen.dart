@@ -1,5 +1,6 @@
 import 'package:barber_booking_app/common/glass_input_field.dart';
 import 'package:barber_booking_app/pages/login_screen.dart';
+import 'package:barber_booking_app/services/database.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
         String id = randomAlphaNumeric(10);
         Map<String, dynamic> userInfoMap = {"Name": username, "Email": email};
+
+        await DatabaseMethods().addUserInfo(userInfoMap, id);
 
         // Show SnackBar
         ScaffoldMessenger.of(context).showSnackBar(
