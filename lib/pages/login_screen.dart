@@ -65,6 +65,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
+
+                  SizedBox(height: 30),
+
+                  // LOGIN BUTTON!
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      child: Text(
+                        "LOGIN",
+                        style: TextStyle(fontWeight: FontWeight.w600,fontSize: 24),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
