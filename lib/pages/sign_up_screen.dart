@@ -1,4 +1,5 @@
 import 'package:barber_booking_app/common/glass_input_field.dart';
+import 'package:barber_booking_app/nav/bottom_nav.dart';
 import 'package:barber_booking_app/pages/login_screen.dart';
 import 'package:barber_booking_app/services/database.dart';
 import 'package:barber_booking_app/services/shared_pref.dart';
@@ -50,9 +51,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
         );
 
         // Navigate to next screen AFTER showing SnackBar
-        Navigator.push(
+        Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const BottomAppBar()),
+          MaterialPageRoute(builder: (context) => const BottomNav()),
         );
       } on FirebaseAuthException catch (e) {
         // Show error SnackBar if registration fails
