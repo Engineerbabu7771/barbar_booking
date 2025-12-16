@@ -5,14 +5,14 @@ class GlassInputField extends StatelessWidget {
   final IconData icon;
   final String hint;
   final bool obscureText;
-  final TextEditingController? controller; // ✅ Add controller
+  final TextEditingController? controller;
 
   const GlassInputField({
     super.key,
     required this.icon,
     required this.hint,
     this.obscureText = false,
-    this.controller, // ✅ Accept controller
+    this.controller,
   });
 
   @override
@@ -29,7 +29,7 @@ class GlassInputField extends StatelessWidget {
             border: Border.all(color: Colors.white.withOpacity(0.3)),
           ),
           child: TextField(
-            controller: controller, // ✅ Attach controller
+            controller: controller,
             obscureText: obscureText,
             style: const TextStyle(color: Colors.white),
             decoration: InputDecoration(
