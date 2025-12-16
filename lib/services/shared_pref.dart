@@ -15,9 +15,13 @@ class SharedPrefHelpers {
     await prefs.setString(userNameKey, name);
   }
 
-    static Future<void> saveUserEmail(String email) async {
+  static Future<void> saveUserEmail(String email) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(userEmailKey, email);
   }
 
+  static Future<String?> getUserId() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(userIdKey);
+  }
 }

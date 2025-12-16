@@ -4,4 +4,4 @@ A new Flutter project.
 
 
 git add .
-git commit -m "add(saveUserEmail): this new metjod has been added"
+git commit -m "add(getUserId): this new metjod has been added"
