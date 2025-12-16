@@ -1,15 +1,15 @@
 {
   "project_info": {
-    "project_number": "581887566862",
-    "project_id": "barber-booking-app-de20d",
-    "storage_bucket": "barber-booking-app-de20d.firebasestorage.app"
+    "project_number": "184325624884",
+    "project_id": "barber-booking-app-43b8e",
+    "storage_bucket": "barber-booking-app-43b8e.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:581887566862:android:c2ac2a7b4d18f38c22c85f",
+        "mobilesdk_app_id": "1:184325624884:android:243396e3d5e5bcfa2aa661",
         "android_client_info": {
-          "package_name": "com.example.barberBookingApp"
+          "package_name": "com.example.barber_booking_app"
         }
       },
       "oauth_client": [],

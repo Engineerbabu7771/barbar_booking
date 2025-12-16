@@ -88,12 +88,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
             SizedBox(height: 80.0),
 
             // ----- USERNAME INPUT ----
-            GlassInputField(icon: Icons.person, hint: "Username"),
+            GlassInputField(
+              icon: Icons.person,
+              hint: "Username",
+              controller: nameController,
+            ),
 
             SizedBox(height: 20.0),
 
             // ----- EMAIL INPUT ----
-            GlassInputField(icon: Icons.email, hint: "Email"),
+            GlassInputField(
+              icon: Icons.email,
+              hint: "Email",
+              controller: emailController,
+            ),
 
             SizedBox(height: 20),
 
@@ -102,15 +110,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               icon: Icons.lock,
               hint: "Password",
               obscureText: true,
-            ),
-
-            SizedBox(height: 20),
-
-            // ---- CONFIRM PASSWORD INPUT -----
-            GlassInputField(
-              icon: Icons.lock,
-              hint: "Confirm Password",
-              obscureText: true,
+              controller: passwordController,
             ),
 
             SizedBox(height: 20),
