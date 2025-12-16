@@ -1,5 +1,6 @@
 import 'package:barber_booking_app/common/glass_input_field.dart';
 import 'package:barber_booking_app/pages/login_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -11,6 +12,61 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  TextEditingController nameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+
+  void registration() async {
+    String email = emailController.text.trim();
+    String password = passwordController.text.trim();
+    String username = nameController.text.trim();
+
+    if (email != "" && password != "" && username != "") {
+      try {
+        UserCredential userCredential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(email: email, password: password);
+
+        // Show SnackBar
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            backgroundColor: Colors.green,
+            content: Text(
+              "Registered Successfully",
+              style: TextStyle(fontSize: 20.0),
+            ),
+          ),
+        );
+
+        // Navigate to next screen AFTER showing SnackBar
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const BottomAppBar()),
+        );
+      } on FirebaseAuthException catch (e) {
+        // Show error SnackBar if registration fails
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            backgroundColor: Colors.red,
+            content: Text(
+              e.message ?? "Registration Failed",
+              style: const TextStyle(fontSize: 18.0),
+            ),
+          ),
+        );
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          backgroundColor: Colors.orange,
+          content: Text(
+            "Please fill all fields",
+            style: TextStyle(fontSize: 18.0),
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
