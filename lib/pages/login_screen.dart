@@ -1,4 +1,6 @@
 import 'package:barber_booking_app/common/glass_input_field.dart';
+import 'package:barber_booking_app/pages/sign_up_screen.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -105,6 +107,16 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                             TextSpan(
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const SignUpScreen(),
+                                    ),
+                                  );
+                                },
                               text: "Sign Up",
                               style: TextStyle(
                                 color: Colors.orange,
