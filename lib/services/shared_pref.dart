@@ -1,5 +1,12 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
 class SharedPrefHelpers {
-  static String userId = "USERKEY";
-  static String userName = "USERNAME";
-  static String userEmail = "USEREMAIL";
+  static String userIdKey = "USERKEY";
+  static String userNameKey = "USERNAME";
+  static String userEmailKey = "USEREMAIL";
+
+  static Future<void> saveUserId(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(userIdKey, id);
+  }
 }
