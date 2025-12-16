@@ -43,6 +43,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+
+/google-services.json
+**/google-services.json
+**google-services.json
+
+
+/GoogleService-Info.plist
+**/GoogleService-Info.plist
+**GoogleService-Info.plist
 .env
 .env.*
 !.env.sample
