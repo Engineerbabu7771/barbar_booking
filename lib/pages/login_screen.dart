@@ -13,12 +13,17 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       backgroundColor: Color(0xff172ca2),
       body: Container(
-        child: Column(
+        child: Stack(
           children: [
             Image.asset("assets/images/bg.png"),
             Text(
               "Welcome\nBack",
-              style: TextStyle(color: Colors.white, fontFamily: 'Pacifico'),
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: 'Pacifico',
+                fontSize: 24.0,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
