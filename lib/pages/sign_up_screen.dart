@@ -121,7 +121,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               height: 50,
 
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  registration();
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xfff85f3c),
                 ),
