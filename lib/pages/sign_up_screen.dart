@@ -19,6 +19,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   TextEditingController nameController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController emailController = TextEditingController();
+  bool isLoading = false;
 
   void registration() async {
     String email = emailController.text.trim();
@@ -27,6 +28,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     if (email != "" && password != "" && username != "") {
       try {
+        setState(() {
+          isLoading = true; // start loading
+        });
+
         UserCredential userCredential = await FirebaseAuth.instance
             .createUserWithEmailAndPassword(email: email, password: password);
 
@@ -66,6 +71,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
             ),
           ),
         );
+      } finally {
+        setState(() {
+          isLoading = false; // stop loading
+        });
       }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -140,14 +149,23 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Color(0xfff85f3c),
                 ),
-                child: Text(
-                  "SIGN UP",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 24,
-                    color: Colors.white,
-                  ),
-                ),
+                child: isLoading
+                    ? const SizedBox(
+                        height: 24,
+                        width: 24,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : const Text(
+                        "SIGN UP",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 24,
+                          color: Colors.white,
+                        ),
+                      ),
               ),
             ),
 
