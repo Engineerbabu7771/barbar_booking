@@ -9,4 +9,10 @@ class SharedPrefHelpers {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(userIdKey, id);
   }
+
+  static Future<void> saveUserName(String name) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(userNameKey, name);
+  }
+
 }
