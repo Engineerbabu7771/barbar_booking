@@ -3,6 +3,7 @@ import 'package:barber_booking_app/pages/login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:random_string/random_string.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -25,6 +26,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
       try {
         UserCredential userCredential = await FirebaseAuth.instance
             .createUserWithEmailAndPassword(email: email, password: password);
+
+        String id = randomAlphaNumeric(10);
+        Map<String, dynamic> userInfoMap = {"Name": username, "Email": email};
 
         // Show SnackBar
         ScaffoldMessenger.of(context).showSnackBar(
