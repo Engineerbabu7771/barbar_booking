@@ -29,4 +29,11 @@ class SharedPrefHelpers {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(userNameKey);
   }
+
+   static Future<String?> getUserEmail() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(userEmailKey);
+  }
+
+  
 }
