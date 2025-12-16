@@ -25,15 +25,20 @@ class SharedPrefHelpers {
     return prefs.getString(userIdKey);
   }
 
-   static Future<String?> getUserName() async {
+  static Future<String?> getUserName() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(userNameKey);
   }
 
-   static Future<String?> getUserEmail() async {
+  static Future<String?> getUserEmail() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(userEmailKey);
   }
 
-  
+  static Future<void> clearAll() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(userIdKey);
+    await prefs.remove(userNameKey);
+    await prefs.remove(userEmailKey);
+  }
 }
