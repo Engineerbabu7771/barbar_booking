@@ -23,7 +23,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
             Padding(
               padding: EdgeInsets.only(
-                top: MediaQuery.of(context).size.height / 2.5,
+                top: MediaQuery.of(context).size.height / 3,
                 right: 10.0,
                 left: 10.0,
               ),
